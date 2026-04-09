@@ -62,3 +62,9 @@ npm run dev
 ```
 
 Buka browser dan navigasi ke `http://localhost:3000`. Coba login dengan kredensial tester di atas. Jika Anda coba menembus `/dashboard` tanpa login, maka aplikasi akan menolak akses tersebut dan langsung mengarahkan Anda (redirect) kembali ke `/login`.
+
+![alt text](image.png)
+![alt text](image-2.png)
+
+![alt text](image-1.png)
+![alt text](image-3.png)
