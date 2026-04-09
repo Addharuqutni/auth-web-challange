@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Web Auth System - Technical Assessment
 
-## Getting Started
+Aplikasi sistem autentikasi sederhana yang di-build menggunakan Next.js App Router, TailwindCSS, dan Prisma ORM dengan keamanan berbasis JWT (JSON Web Tokens) dan HttpOnly cookies.
 
-First, run the development server:
+## Arsitektur & Tech Stack
+* **Frontend:** React.js via Next.js (App Router), TailwindCSS untuk *styling*.
+* **Backend:** Node.js via Next.js API Routes.
+* **Database:** MySQL dengan **Prisma ORM**.
+* **Keamanan:**
+  * Endpoint login dilindungi *Rate Limiter* in-memory.
+  * Autentikasi dengan JSON Web Tokens (`jsonwebtoken`).
+  * Token disimpan secara aman memakai *HttpOnly Cookies* (menahan XSS attack).
+  * Password hashing menggunakan `bcrypt`.
+* **Deployment yang Direkomendasikan:** Vercel (karena sangat cocok untuk monolitik Next.js App) dipadukan dengan Database Cloud seperti Aiven MySQL, PlanetScale, atau Supabase.
 
+## Fitur Unggulan (Termasuk Bonus)
+- ✅ Form Login responsif (Email & Password).
+- ✅ Validasi sisi klien pada format email.
+- ✅ Tombol Toggle **Show/Hide Password**.
+- ✅ **Dark Mode** switcher bawaan via `next-themes`.
+- ✅ Proteksi Route `/dashboard` via Server Components & Middleware.
+- ✅ *Loading animation state* & Error Toast handling (Bonus).
+- ✅ Rate-limiter untuk menghindari *Brute-Force Attack* (Maksimal 5x coba/menit).
+
+## Cara Menjalankan Proyek secara Lokal
+
+### 1. Persiapan Kebutuhan
+Pastikan Node.js v18+ dan database MySQL lokal (seperti Laragon atau XAMPP).
+
+### 2. Kloning & Instalasi
+Kloning repositori ini dan install dependencies-nya:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone 
+cd web_auth
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. Konfigurasi Environment & Database
+Salin (atau ubah) `.env` dengan kredensial database Anda. Misalnya, untuk MySQL di Laragon:
+```env
+DATABASE_URL="mysql://root:@localhost:3306/web_auth"
+JWT_SECRET="rahasia"
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Jalankan perintah ini untuk sinkronisasi tabel:
+```bash
+npx prisma db push
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 4. Membuat Akun Tester (Seeder)
+Agar bisa login, harus punya akun di database. Jalankan file seeder bawaan menggunakan `tsx`:
+```bash
+npx tsx src/scripts/seed.ts
+```
+> Akun Default Tester:  
+> **Email:** `admin@example.com`  
+> **Password:** `password123`
 
-## Learn More
+### 5. Menjalankan Server Development
+```bash
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Buka browser dan navigasi ke `http://localhost:3000`. Coba login dengan kredensial tester di atas. Jika Anda coba menembus `/dashboard` tanpa login, maka aplikasi akan menolak akses tersebut dan langsung mengarahkan Anda (redirect) kembali ke `/login`.
